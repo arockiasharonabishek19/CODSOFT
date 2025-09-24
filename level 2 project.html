@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Awesome Landing Page</title>
+    <style>
+        /* CSS for the landing page */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f9;
+        }
+
+        /* Header Section */
+        .header {
+            background-color: #0056b3;
+            color: white;
+            padding: 1.5rem 0;
+            text-align: center;
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.8rem;
+        }
+
+        .header p {
+            margin: 0.5rem 0 0;
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Main Content Wrapper */
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Hero Section */
+        .hero {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: #fff;
+            padding: 3rem;
+            margin-bottom: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .hero-text {
+            flex-basis: 50%;
+            padding-right: 2rem;
+        }
+
+        .hero-text h2 {
+            font-size: 2.5rem;
+            color: #004085;
+            margin-top: 0;
+        }
+
+        .hero-text p {
+            font-size: 1.1rem;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background-color: #007bff;
+            color: white;
+            padding: 1rem 2.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: background-color 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            background-color: #0056b3;
+        }
+
+        .hero-image {
+            flex-basis: 40%;
+            text-align: center;
+        }
+
+        .hero-image img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 8px;
+        }
+
+        /* Features Section (using CSS Grid for columns) */
+        .features {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        
+        .features h2 {
+            font-size: 2.2rem;
+            color: #004085;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: #fff;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-card h3 {
+            color: #0056b3;
+            margin-top: 0;
+        }
+        
+        .feature-card p {
+            font-size: 1rem;
+        }
+
+        /* Footer Section */
+        .footer {
+            background-color: #2c3e50;
+            color: white;
+            text-align: center;
+            padding: 1.5rem 0;
+        }
+
+        .footer p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .hero-text {
+                padding-right: 0;
+                margin-bottom: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="header">
+        <h1>Welcome to Our Landing Page</h1>
+        <p>A simple, elegant, and effective solution.</p>
+    </div>
+
+    <div class="container">
+        
+        <div class="hero">
+            <div class="hero-text">
+                <h2>The Perfect Solution for Your Needs</h2>
+                <p>
+                    This is where you'll describe your product or service. Highlight its benefits and how it solves a
+                    problem for your users. Make the text compelling and easy to read.
+                </p>
+                <a href="#" class="cta-button">Learn More</a>
+            </div>
+            <div class="hero-image">
+                <img src="https://via.placeholder.com/400x300.png?text=Landing+Page+Image" alt="Placeholder Image">
+            </div>
+        </div>
+        
+        <div class="features">
+            <h2>Key Features</h2>
+            <div class="feature-grid">
+                
+                <div class="feature-card">
+                    <h3>Secure & Reliable</h3>
+                    <p>
+                        Your data is protected with our state-of-the-art security protocols and daily backups. We
+                        ensure your information is always safe and accessible when you need it.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>Easy to Use</h3>
+                    <p>
+                        Our intuitive interface is designed for simplicity. Get started in minutes with no
+                        training required. We believe powerful tools should also be easy to master.
+                    </p>
+                </div>
+                
+                <div class="feature-card">
+                    <h3>24/7 Support</h3>
+                    <p>
+                        Our dedicated support team is available around the clock to assist you. Whether you have a
+                        question or a technical issue, we're here to help you succeed.
+                    </p>
+                </div>
+                
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer">
+        <p>&copy; 2025 Awesome Landing Page. All rights reserved.</p>
+    </div>
+
+</body>
+</html>

@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Basic Calculator</title>
+    <style>
+        /* Base styles */
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background-color: #e0e0e0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #333;
+        }
+
+        /* Calculator container */
+        .calculator {
+            background-color: #f0f0f0;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+            width: 300px;
+        }
+
+        /* Display screen */
+        .display {
+            background-color: #c0c0c0;
+            color: #000;
+            font-size: 2.5em;
+            text-align: right;
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            white-space: nowrap;
+        }
+
+        /* Button grid */
+        .buttons {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+        }
+
+        /* Button styling */
+        .button {
+            background-color: #d0d0d0;
+            color: #333;
+            border: none;
+            padding: 20px;
+            font-size: 1.5em;
+            border-radius: 10px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            cursor: pointer;
+            transition: transform 0.1s ease, box-shadow 0.1s ease;
+        }
+
+        .button:active {
+            transform: translateY(2px);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Specific button colors */
+        .button.operator {
+            background-color: #ff9500;
+            color: white;
+        }
+
+        .button.equals {
+            background-color: #4cd964;
+            color: white;
+        }
+
+        .button.clear {
+            background-color: #ff3b30;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="calculator">
+        <div class="display" id="display">0</div>
+        <div class="buttons">
+            <button class="button clear" id="clear">C</button>
+            <button class="button operator" id="divide">/</button>
+            <button class="button operator" id="multiply">*</button>
+            <button class="button" id="seven">7</button>
+            <button class="button" id="eight">8</button>
+            <button class="button" id="nine">9</button>
+            <button class="button operator" id="subtract">-</button>
+            <button class="button" id="four">4</button>
+            <button class="button" id="five">5</button>
+            <button class="button" id="six">6</button>
+            <button class="button operator" id="add">+</button>
+            <button class="button" id="one">1</button>
+            <button class="button" id="two">2</button>
+            <button class="button" id="three">3</button>
+            <button class="button equals" id="equals">=</button>
+            <button class="button" id="zero">0</button>
+            <button class="button" id="decimal">.</button>
+        </div>
+    </div>
+
+    <script>
+        // Get references to all HTML elements
+        const display = document.getElementById('display');
+        const buttons = document.querySelectorAll('.button');
+
+        let currentInput = '';
+        let firstOperand = null;
+        let operator = null;
+        let waitingForSecondOperand = false;
+
+        // Function to update the display
+        function updateDisplay() {
+            display.textContent = currentInput || '0';
+        }
+
+        // Handle button clicks
+        function handleButtonClick(event) {
+            const { id, textContent } = event.target;
+
+            if (id === 'clear') {
+                currentInput = '';
+                firstOperand = null;
+                operator = null;
+                waitingForSecondOperand = false;
+                updateDisplay();
+                return;
+            }
+
+            if (id === 'equals') {
+                if (firstOperand === null || operator === null || currentInput === '') {
+                    return;
+                }
+                const secondOperand = parseFloat(currentInput);
+                let result;
+                switch (operator) {
+                    case '+':
+                        result = firstOperand + secondOperand;
+                        break;
+                    case '-':
+                        result = firstOperand - secondOperand;
+                        break;
+                    case '*':
+                        result = firstOperand * secondOperand;
+                        break;
+                    case '/':
+                        if (secondOperand === 0) {
+                            display.textContent = "Error";
+                            currentInput = '';
+                            firstOperand = null;
+                            operator = null;
+                            return;
+                        }
+                        result = firstOperand / secondOperand;
+                        break;
+                }
+                currentInput = String(result);
+                firstOperand = null;
+                operator = null;
+                waitingForSecondOperand = false;
+                updateDisplay();
+                return;
+            }
+
+            if (event.target.classList.contains('operator')) {
+                if (firstOperand !== null && !waitingForSecondOperand) {
+                    // Do nothing, already have an operand and operator
+                } else if (firstOperand === null) {
+                    firstOperand = parseFloat(currentInput);
+                }
+                operator = textContent;
+                waitingForSecondOperand = true;
+                return;
+            }
+            
+            if (id === 'decimal') {
+                if (!currentInput.includes('.')) {
+                    currentInput += '.';
+                }
+            } else {
+                if (waitingForSecondOperand) {
+                    currentInput = textContent;
+                    waitingForSecondOperand = false;
+                } else {
+                    currentInput += textContent;
+                }
+            }
+            updateDisplay();
+        }
+
+        // Add event listeners to all buttons
+        buttons.forEach(button => {
+            button.addEventListener('click', handleButtonClick);
+        });
+
+        // Initialize display
+        updateDisplay();
+    </script>
+</body>
+</html>
